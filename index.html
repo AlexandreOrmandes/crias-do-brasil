@@ -93,7 +93,7 @@ body {
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <link rel="manifest" href="index.manifest.json">
-<script>window.criasInstalar=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.criasInstalar=e;});window.addEventListener('appinstalled',function(){window.criasInstalar=null;});</script>
+<script>window.criasInstalar=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.criasInstalar=e;});window.addEventListener('appinstalled',function(){window.criasInstalar=null;});if('serviceWorker' in navigator){navigator.serviceWorker.getRegistration().then(function(r){if(!r)return;var vai=function(w){if(w&&navigator.serviceWorker.controller)w.postMessage('update');};if(r.waiting)vai(r.waiting);r.addEventListener('updatefound',function(){var n=r.installing;if(n)n.addEventListener('statechange',function(){if(n.state==='installed')vai(n);});});r.update();});}</script>
 	</head>
 	<body>
 		<canvas id="canvas">
